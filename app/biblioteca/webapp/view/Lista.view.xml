@@ -1,0 +1,64 @@
+<mvc:View
+  controllerName="biblioteca.controller.Lista"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  xmlns:fb="sap.ui.comp.filterbar"
+  xmlns="sap.m">
+  <Page title="{i18n>appTitle}">
+    <content>
+      <fb:FilterBar id="filterBar" search=".onBuscar" useToolbar="false" showClearOnFB="true" clear=".onLimpiar">
+        <fb:filterGroupItems>
+          <fb:FilterGroupItem name="texto" label="{i18n>buscar}" groupName="basico" visibleInFilterBar="true">
+            <fb:control>
+              <SearchField id="buscador" search=".onBuscar" />
+            </fb:control>
+          </fb:FilterGroupItem>
+          <fb:FilterGroupItem name="genero" label="{i18n>genero}" groupName="basico" visibleInFilterBar="true">
+            <fb:control>
+              <ComboBox id="comboGenero" selectionChange=".onBuscar" placeholder="{i18n>todos}">
+                <core:Item key="Novela" text="Novela" />
+                <core:Item key="Ensayo" text="Ensayo" />
+                <core:Item key="Ciencia" text="Ciencia" />
+                <core:Item key="Infantil" text="Infantil" />
+                <core:Item key="Poesia" text="Poesía" />
+              </ComboBox>
+            </fb:control>
+          </fb:FilterGroupItem>
+        </fb:filterGroupItems>
+      </fb:FilterBar>
+
+      <Table
+        id="tablaLibros"
+        noDataText="{i18n>sinLibros}"
+        items="{ path: '/Libros', sorter: { path: 'titulo' } }">
+        <headerToolbar>
+          <OverflowToolbar>
+            <Title text="{i18n>listaTitulo}" />
+            <ToolbarSpacer />
+            <Button text="{i18n>nuevoLibro}" icon="sap-icon://add" type="Emphasized" press=".onNuevo" />
+          </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+          <Column><Text text="{i18n>colTitulo}" /></Column>
+          <Column><Text text="{i18n>colGenero}" /></Column>
+          <Column><Text text="{i18n>colAnio}" /></Column>
+          <Column><Text text="{i18n>colValoracion}" /></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Navigation" press=".onVerLibro">
+            <cells>
+              <ObjectIdentifier title="{titulo}" text="{isbn}" />
+              <Text text="{genero}" />
+              <Text text="{anio}" />
+              <RatingIndicator
+                maxValue="5"
+                editable="false"
+                iconSize="1rem"
+                value="{ path: 'valoracionMedia', formatter: '.formatter.valoracion' }" />
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

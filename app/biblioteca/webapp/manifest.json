@@ -1,0 +1,62 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "biblioteca",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "title": "{{appTitle}}",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {
+      "adminService": {
+        "uri": "/odata/v4/admin/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "biblioteca.view.App",
+      "type": "XML",
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": { "sap.m": {}, "sap.ui.comp": {}, "sap.ui.layout": {} }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "biblioteca.i18n.i18n" }
+      },
+      "": {
+        "dataSource": "adminService",
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "updateGroupId": "cambios"
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "type": "View",
+        "viewType": "XML",
+        "path": "biblioteca.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        { "pattern": "", "name": "lista", "target": "lista" },
+        { "pattern": "libro/{id}", "name": "detalle", "target": "detalle" },
+        { "pattern": "nuevo", "name": "nuevo", "target": "detalle" }
+      ],
+      "targets": {
+        "lista": { "name": "Lista", "id": "lista" },
+        "detalle": { "name": "Detalle", "id": "detalle" }
+      }
+    }
+  }
+}

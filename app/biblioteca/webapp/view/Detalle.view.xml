@@ -1,0 +1,73 @@
+<mvc:View
+  controllerName="biblioteca.controller.Detalle"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form"
+  xmlns="sap.m">
+  <Page id="paginaDetalle" showNavButton="true" navButtonPress=".onCancelar">
+    <content>
+      <f:SimpleForm id="formLibro" title="{i18n>datosLibro}" editable="true" layout="ResponsiveGridLayout">
+        <Label text="{i18n>titulo}" required="true" />
+        <Input id="inTitulo" value="{titulo}" />
+        <Label text="{i18n>isbn}" required="true" />
+        <Input id="inIsbn" value="{isbn}" maxLength="13" placeholder="9788400000000" />
+        <Label text="{i18n>anio}" />
+        <Input id="inAnio" value="{anio}" maxLength="4" />
+        <Label text="{i18n>genero}" />
+        <ComboBox selectedKey="{genero}">
+          <core:Item key="Novela" text="Novela" />
+          <core:Item key="Ensayo" text="Ensayo" />
+          <core:Item key="Ciencia" text="Ciencia" />
+          <core:Item key="Infantil" text="Infantil" />
+          <core:Item key="Poesia" text="Poesía" />
+        </ComboBox>
+        <Label text="{i18n>ejemplares}" />
+        <StepInput value="{ejemplares}" min="1" max="20" />
+      </f:SimpleForm>
+
+      <Table
+        id="tablaPrestamos"
+        visible="{= !${ui>/esNuevo} }"
+        noDataText="{i18n>sinPrestamos}"
+        items="{
+          path: 'prestamos',
+          parameters: { $expand: 'socio' },
+          sorter: { path: 'fechaPrestamo', descending: true }
+        }">
+        <headerToolbar>
+          <OverflowToolbar><Title text="{i18n>prestamos}" /></OverflowToolbar>
+        </headerToolbar>
+        <columns>
+          <Column><Text text="{i18n>colSocio}" /></Column>
+          <Column><Text text="{i18n>colFechaPrestamo}" /></Column>
+          <Column><Text text="{i18n>colFechaPrevista}" /></Column>
+          <Column><Text text="{i18n>colEstado}" /></Column>
+          <Column />
+        </columns>
+        <items>
+          <ColumnListItem>
+            <cells>
+              <Text text="{socio/nombre} {socio/apellidos}" />
+              <Text text="{ path: 'fechaPrestamo', formatter: '.formatter.fechaTexto' }" />
+              <Text text="{ path: 'fechaDevolucionPrevista', formatter: '.formatter.fechaTexto' }" />
+              <ObjectStatus text="{estado}" state="{ path: 'estado', formatter: '.formatter.estadoState' }" />
+              <Button
+                text="{i18n>devolver}"
+                icon="sap-icon://undo"
+                type="Accept"
+                visible="{ path: 'estado', formatter: '.formatter.puedeDevolver' }"
+                press=".onDevolver" />
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+    <footer>
+      <OverflowToolbar>
+        <ToolbarSpacer />
+        <Button text="{i18n>guardar}" type="Emphasized" press=".onGuardar" />
+        <Button text="{i18n>cancelar}" press=".onCancelar" />
+      </OverflowToolbar>
+    </footer>
+  </Page>
+</mvc:View>

@@ -1,0 +1,43 @@
+{
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Admin"
+    },
+    {
+      "name": "$XSAPPNAME.Bibliotecario",
+      "description": "Bibliotecario"
+    },
+    {
+      "name": "$XSAPPNAME.Socio",
+      "description": "Socio"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Admin",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Admin"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "Bibliotecario",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Bibliotecario"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "Socio",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Socio"
+      ],
+      "attribute-references": []
+    }
+  ]
+}

@@ -12,7 +12,10 @@
         <Label text="{i18n>isbn}" required="true" />
         <Input id="inIsbn" value="{isbn}" maxLength="13" placeholder="9788400000000" />
         <Label text="{i18n>anio}" />
-        <Input id="inAnio" value="{anio}" maxLength="4" />
+        <Input id="inAnio"
+        core:require="{ Int32: 'sap/ui/model/odata/type/Int32' }"
+        value="{ path: 'anio', type: 'Int32', formatOptions: { groupingEnabled: false } }"
+        maxLength="4" />
         <Label text="{i18n>genero}" />
         <ComboBox selectedKey="{genero}">
           <core:Item key="Novela" text="Novela" />

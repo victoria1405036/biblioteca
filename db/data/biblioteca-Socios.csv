@@ -1,0 +1,5 @@
+ID;nombre;apellidos;email;usuario;tipo
+a0000000-0000-0000-0000-000000000001;Lucía;Fernández Gil;lucia@correo.es;lucia;Estudiante
+a0000000-0000-0000-0000-000000000002;Carlos;Gómez Ríos;carlos@correo.es;carlos;Profesor
+a0000000-0000-0000-0000-000000000003;Sofía;Romero Vega;sofia@correo.es;sofia;Estudiante
+a0000000-0000-0000-0000-000000000004;Diego;Herrera Santos;diego@correo.es;diego;Externo

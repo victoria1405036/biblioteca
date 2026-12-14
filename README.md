@@ -20,7 +20,7 @@ erDiagram
 
 - **1:N** → Socio → Préstamos, Libro → Préstamos
 - **Composición** → Libro → Reseñas
-- **N:M** → Libros ↔ Autores (a través de `LibroAutor`; por ejemplo, *Brevísima historia del tiempo* tiene dos autores)
+- **N:M** → Libros ↔ Autores (a través de `LibroAutor`)
 - Todas las entidades usan `cuid` y `managed`. Tipos propios: `Email`, `ISBN`, `Puntuacion` y los enums `Genero`, `TipoSocio` y `EstadoPrestamo`.
 - Validaciones con `@mandatory`, `@assert.range` y `@assert.format` (email e ISBN), más valores por defecto.
 
